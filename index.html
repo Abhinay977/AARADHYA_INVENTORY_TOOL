@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aaradhya Inventory Tool</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+
+  <div id="app-container">
+
+    <!-- Header Navbar -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">📦</div>
+        <div>
+          <div class="brand-title">AARADHYA INVENTORY</div>
+          <div style="font-size: 0.68rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px;">FAST SHOPKEEPER TOOL</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-open-settings" class="icon-btn" title="Settings & AI">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <main id="view-home" class="view active">
+      <div class="home-hero">
+        <h2 style="font-size: 1.4rem; font-weight: 800;">INVENTORY TOOLS</h2>
+        <p class="home-subtitle">Tap Entry for incoming stock or Exit for outgoing stock</p>
+      </div>
+
+      <!-- 2 BIG BUTTONS -->
+      <div class="quick-actions-grid">
+        <button id="btn-home-entry" class="btn-action-large btn-entry">
+          <div class="action-info">
+            <div class="action-title">📥 ENTRY</div>
+            <div class="action-subtitle">Stock Coming In</div>
+          </div>
+          <div class="action-icon-bg">➕</div>
+        </button>
+
+        <button id="btn-home-exit" class="btn-action-large btn-exit">
+          <div class="action-info">
+            <div class="action-title">📤 EXIT</div>
+            <div class="action-subtitle">Stock Going Out</div>
+          </div>
+          <div class="action-icon-bg">➖</div>
+        </button>
+      </div>
+
+      <!-- DASHBOARD STATS SUMMARY -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon green">📦</div>
+          <div>
+            <div id="stat-total-products" class="stat-val">0</div>
+            <div class="stat-lbl">Total Products</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">📊</div>
+          <div>
+            <div id="stat-total-stock" class="stat-val">0</div>
+            <div class="stat-lbl">Total Units</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">📥</div>
+          <div>
+            <div id="stat-today-entry" class="stat-val">+0</div>
+            <div class="stat-lbl">Today Entry</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">📤</div>
+          <div>
+            <div id="stat-today-exit" class="stat-val">-0</div>
+            <div class="stat-lbl">Today Exit</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW: STEPPER FLOW (ENTRY / EXIT) ==================== -->
+    <main id="view-flow" class="view">
+      <div class="flow-card">
+        <div id="flow-badge" class="flow-header-badge entry">STOCK ENTRY</div>
+        <h2 id="flow-title" style="font-size: 1.3rem; font-weight: 800; margin-bottom: 16px;">Stock Intake</h2>
+
+        <!-- EXISTING PRODUCT DETAILS -->
+        <div id="existing-product-box">
+          <div class="product-preview-box">
+            <div id="flow-prod-img" class="product-img-thumb">🖊️</div>
+            <div class="product-info-text">
+              <div id="flow-prod-name" class="product-info-name">Reynolds Trimax</div>
+              <div id="flow-prod-article" class="product-info-article">Article: 548967</div>
+              <div class="product-info-stock">Current Stock: <span id="flow-prod-stock">100</span></div>
+            </div>
+          </div>
+
+          <!-- QUANTITY STEPPER (EVEN BETTER UI) -->
+          <div class="stepper-container">
+            <div class="stepper-label">Quantity</div>
+            <div class="stepper-controls">
+              <button id="btn-stepper-minus" class="btn-stepper">➖</button>
+              <input id="stepper-input" type="number" class="stepper-val-input" value="50" min="1">
+              <button id="btn-stepper-plus" class="btn-stepper">➕</button>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="action-buttons-row">
+            <button id="btn-flow-save" class="btn-primary-action entry-save">💾 SAVE</button>
+            <button id="btn-flow-next" class="btn-secondary" style="grid-column: span 2; margin-top: 8px;">➡️ NEXT (SCAN ANOTHER)</button>
+          </div>
+        </div>
+
+        <!-- NEW PRODUCT REGISTRATION FORM (FIRST TIME) -->
+        <div id="new-product-box" class="hidden">
+          <div class="product-preview-box">
+            <div id="new-prod-photo-preview" class="product-img-thumb">📷</div>
+            <div class="product-info-text">
+              <div style="font-weight: 700;">New Item Setup</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Product will be saved permanently</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">PRODUCT NAME</label>
+              <input id="new-prod-name" type="text" class="form-input" placeholder="e.g. Reynolds Trimax Pen">
+            </div>
+
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">ARTICLE NUMBER / BARCODE</label>
+              <input id="new-prod-article" type="text" class="form-input" placeholder="e.g. 548967">
+            </div>
+
+            <!-- INITIAL QUANTITY STEPPER -->
+            <div class="stepper-container" style="margin: 12px 0 0 0;">
+              <div class="stepper-label">Initial Quantity</div>
+              <div class="stepper-controls">
+                <button onclick="document.getElementById('btn-stepper-minus').click()" class="btn-stepper">➖</button>
+                <input type="number" class="stepper-val-input" value="50" readonly>
+                <button onclick="document.getElementById('btn-stepper-plus').click()" class="btn-stepper">➕</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-save-new-product" class="btn-primary-action entry-save">💾 SAVE & REGISTER PRODUCT</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW: PRODUCTS CATALOG ==================== -->
+    <main id="view-products" class="view">
+      <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 16px;">📊 Product Catalog</h2>
+
+      <div class="search-bar-box">
+        <span class="search-icon">🔍</span>
+        <input id="search-products-input" type="text" class="form-input" placeholder="Search by name or article no...">
+      </div>
+
+      <div id="products-list-container" class="product-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </main>
+
+    <!-- ==================== VIEW: HISTORY LOGS ==================== -->
+    <main id="view-history" class="view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 1.3rem; font-weight: 800;">📜 Transaction History</h2>
+        <button id="btn-export-csv" class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;">📥 CSV Export</button>
+      </div>
+
+      <div id="history-logs-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-view="products">
+        <span class="nav-icon">📊</span>
+        <span>Products</span>
+      </button>
+      <button class="nav-item" data-view="history">
+        <span class="nav-icon">📜</span>
+        <span>History</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ==================== SCANNER OVERLAY MODAL ==================== -->
+  <div id="scanner-overlay" class="scanner-overlay">
+    <div class="scanner-header">
+      <h3 id="scanner-mode-title" style="font-size: 1.1rem; font-weight: 700;">📷 Scan Product</h3>
+      <button id="btn-close-scanner" class="icon-btn">✕</button>
+    </div>
+
+    <div class="scanner-body">
+      <div id="interactive-camera">
+        <video id="camera-feed" playsinline autoplay muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+        <div class="scan-viewfinder">
+          <div class="scan-laser"></div>
+        </div>
+      </div>
+
+      <div class="scanner-options">
+        <button id="btn-ai-scan-photo" class="btn-secondary">
+          <span>🤖</span>
+          <span>AI Vision Product Detection</span>
+        </button>
+
+        <div class="manual-input-box">
+          <input id="manual-article-input" type="text" class="form-input" placeholder="Type Article No manually...">
+          <button id="btn-submit-manual-code" class="btn-secondary" style="width: 60px;">GO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="scanner-overlay">
+    <div class="scanner-header">
+      <h3 style="font-size: 1.1rem; font-weight: 700;">⚙️ Settings & AI Setup</h3>
+      <button id="btn-close-settings" class="icon-btn">✕</button>
+    </div>
+
+    <div class="scanner-body" style="justify-content: flex-start; gap: 16px;">
+      <div style="width: 100%; max-width: 380px;">
+        <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px;">GEMINI VISION API KEY (OPTIONAL)</label>
+        <input id="setting-gemini-key" type="password" class="form-input" placeholder="AIzaSy..." style="width: 100%;">
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">Enter your Google Gemini API key for instant image visual recognition. (Fallback matcher active when key is empty).</p>
+      </div>
+
+      <div style="width: 100%; max-width: 380px; margin-top: 20px;">
+        <button id="btn-save-settings" class="btn-primary-action entry-save">💾 SAVE PREFERENCES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification">
+    <span class="toast-icon">✅</span>
+    <span class="toast-msg">Action completed</span>
+  </div>
+
+  <!-- App Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
